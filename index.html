@@ -29,6 +29,9 @@
   .badge.warn{background:#8a5a12}
   .tipbox{background:#1b2438;border-left:4px solid var(--red);border-radius:8px;padding:14px 18px;margin:18px 0;font-size:14.5px;color:#d8e0f0}
   .foot{margin-top:40px;text-align:center;color:var(--sub);font-size:13px}
+  .tabs{display:flex;gap:10px;margin-bottom:14px}
+  .tab{flex:1;background:#161f33;border:1px solid #2a3a5e;color:var(--sub);border-radius:10px;padding:12px 8px;font-size:16px;font-family:inherit;cursor:pointer;transition:all .2s}
+  .tab.active{background:linear-gradient(135deg,#3a2c14,#2a2030);border-color:var(--gold);color:var(--gold-l);font-weight:700}
   table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
   td,th{padding:8px 10px;border-bottom:1px solid #26324e;text-align:left}
   th{color:var(--gold);font-weight:600}
@@ -46,6 +49,11 @@
 <div class="weather">☀️ <b>明日天氣：</b>週日多雲到晴、降雨機率約 10%。白天舒適，<b>入夜低溫探 14–15°C</b>——小朋友請洋蔥式穿法、帶外套毯子。日落約 17:05，正是拍「藍調時刻」點燈樹的黃金檔。</div>
 
 <h2>🗓 行程總覽（自駕版：府前廣場停車場當大本營）</h2>
+<div class="tabs">
+  <button id="tabA" class="tab active" onclick="showPlan('a')">🌤 19:00 收工版</button>
+  <button id="tabB" class="tab" onclick="showPlan('b')">🌙 加晚餐 20:15 版</button>
+</div>
+<div id="plan-a">
 <table>
 <tr><th>時間</th><th>地點</th><th>重點</th></tr>
 <tr><td>11:30</td><td>出發 🚗</td><td>導航設「府前廣場地下停車場」，走松壽路入口（君悅飯店對面）；週日中午進場尚順</td></tr>
@@ -60,6 +68,41 @@
 <tr><td>18:45</td><td>回車上裝推車、繳費 💳</td><td>繳費機輸入車牌繳費後 15 分鐘內離場</td></tr>
 <tr><td>19:00</td><td>開車返程 🚗</td><td>出口上信義路五段／忠孝東路離開商圈，避開市政府站周邊臨停車潮</td></tr>
 </table>
+</div>
+
+<div id="plan-b" style="display:none">
+<table>
+<tr><th>時間</th><th>地點</th><th>重點</th></tr>
+<tr><td>11:30</td><td>出發 🚗</td><td>同左：導航「府前廣場地下停車場」走松壽路入口；11:50 先讓娃娃下車再找車位</td></tr>
+<tr><td>12:00–13:00</td><td>輕午餐：微風信義 B1 點心小食</td><td>午餐刻意吃輕、提早結束，把胃留到晚餐；飯後散步到四四南村</td></tr>
+<tr><td>13:30–14:30</td><td>信義親子館（四四南村内）</td><td>週日第二場 13:00–14:30，免費、球池爬行區</td></tr>
+<tr><td>14:45–15:45</td><td>四四南村散步＋咖啡 ☕</td><td>娃睏了→回車上安全座椅午睡，30 元/時不趕人</td></tr>
+<tr><td>16:00</td><td>新光三越 A11 香堤廣場</td><td>步行 10–12 分鐘，20 米香檳金耶誕樹 golden hour</td></tr>
+<tr><td>16:30 / 17:00</td><td>★ 點燈＋飄雪聲光秀</td><td>先看秀拍藍調全樹——先吃晚餐會錯過這束好光線</td></tr>
+<tr><td>17:15–18:00</td><td>星星之海空橋、A4 星願之境</td><td>空橋拍夜景視角，推車可通行</td></tr>
+<tr><td>18:00–19:15</td><td>🍽 晚餐：點點心・微風信義 B1（首選）</td><td>步行 8 分鐘沿燈飾散步；晚餐時段兒童椅更好拿。備案：永心鳳茶 3F／KIRIN PASTA</td></tr>
+<tr><td>19:30</td><td>全黑夜景樹最後一輪</td><td>飯後消食順拍；19:30／19:45 還有 2 分鐘小秀</td></tr>
+<tr><td>20:00</td><td>回車繳費返程 💳</td><td>18 點後皆 10 元/時，停 8.5 小時總計約 210 元；出口走信義路五段</td></tr>
+</table>
+<div class="stop">
+  <div class="time">18:00–19:15｜晚餐首選</div>
+  <h3>點點心 Dim Dim Sum（微風信義 B1）<span class="badge">官方親子友善</span></h3>
+  <div class="meta">📍 忠孝東路五段68號 B1｜週日至 21:30（最後供餐約 20:30）</div>
+  <ul>
+    <li>晚餐時段人潮比午餐鬆，兒童椅取得更容易；從香堤廣場步行 8 分鐘、沿路都有燈飾可邊走邊拍</li>
+    <li>若午后零食已多：改到 A11 館內美食街／B1 吃甜品鬆餅，或由 A8 空橋走室內動線避寒</li>
+  </ul>
+</div>
+<div class="stop">
+  <div class="time">晚餐備案</div>
+  <h3>永心鳳茶（微風信義 3F）／ KIRIN PASTA 世貿店</h3>
+  <div class="meta">📍 同午餐備案兩家；永心鳳茶週日營業至 21:30，台菜熱炒娃娃接受度高（雞肉飯、蒸蛋、貢丸湯）</div>
+</div>
+</div>
+
+<div class="tipbox">
+💡 <b>兩版怎麼選：</b>娃睡眠規律 19:30 前要上車睡覺 → 選主行程 19:00 收工；娃能撐到 21:00、大人想吃飽再走 → 選晚餐版，停車費也只多約 40 元。晚餐版記得 18:00 後費率降 10 元/時，不用趕時間。
+</div>
 
 <h2>🍽 午餐：幼兒友善餐廳（首選＋備案）</h2>
 <div class="stop">
@@ -144,7 +187,17 @@
 🍼 <b>帶娃實用提醒：</b>各館育嬰室完善（A11/A8 均有），餵奶換尿布不成問題；16:30 後人潮聚攏，推車請靠邊、飄雪秀前 10 分鐘先卡廣場外圈左側位置；18:00 後體感偏涼，幫娃娃加外套。若娃下午精神不濟，順序可倒過來：先親子館放電→早晚餐→19:00 前拍夜景樹（點燈到 22:00，不用趕）。
 </div>
 
-<div class="foot">資料來源：新光三越官方活動公告（2026/11/12 起）、Walkerland／食尚玩家實地報導、各餐廳官方門市資訊、中央氣象署週日報導｜實地時段以現場公告為準</div>
+<div class="foot">資料來源：新光三越官方活動公告（2026-11-12 起）、Walkerland／食尚玩家實地報導、各餐廳官方門市資訊、中央氣象署週日報導｜實地時段以現場公告為準</div>
 </div>
+<script>
+function showPlan(p){
+  document.getElementById('plan-a').style.display = p==='a' ? '' : 'none';
+  document.getElementById('plan-b').style.display = p==='b' ? '' : 'none';
+  document.getElementById('tabA').classList.toggle('active', p==='a');
+  document.getElementById('tabB').classList.toggle('active', p==='b');
+  try{localStorage.setItem('xmas-plan',p)}catch(e){}
+}
+(function(){try{var p=localStorage.getItem('xmas-plan');if(p==='b')showPlan('b')}catch(e){}})();
+</script>
 </body>
 </html>
