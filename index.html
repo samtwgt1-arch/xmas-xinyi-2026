@@ -51,7 +51,8 @@
 <h2>🗓 行程總覽（自駕版：府前廣場停車場當大本營）</h2>
 <div class="tabs">
   <button id="tabA" class="tab active" onclick="showPlan('a')">🌤 19:00 收工版</button>
-  <button id="tabB" class="tab" onclick="showPlan('b')">🌙 加晚餐 20:15 版</button>
+  <button id="tabB" class="tab" onclick="showPlan('b')">🌙 加晚餐版</button>
+  <button id="tabC" class="tab" onclick="showPlan('c')">🏠 在家午餐＋晚餐版</button>
 </div>
 <div id="plan-a">
 <table>
@@ -100,8 +101,28 @@
 </div>
 </div>
 
+<div id="plan-c" style="display:none">
+<table>
+<tr><th>時間</th><th>地點</th><th>重點</th></tr>
+<tr><td>12:00–13:15</td><td>🏠 在家吃午餐</td><td>娃娃在家正常用餐＋換洗，13:10 推車餐包上車</td></tr>
+<tr><td>13:15</td><td>出發 🚗</td><td>導航「府前廣場地下停車場」走松壽路入口（君悅對面）</td></tr>
+<tr><td>13:50</td><td>抵達停好 🅿️</td><td>入口區先讓娃娃下車再找車位（B1 有兒童優先格）</td></tr>
+<tr><td>14:00–15:15</td><td>四四南村散步＋咖啡 ☕</td><td>步行約 10 分鐘進村；眷村紅磚牆親子拍照，咖啡廳戶外區讓娃走跳</td></tr>
+<tr><td>15:30–16:15</td><td>信義親子館·週日第三場（15:30–17:00）</td><td>16:15 提前離館趕亮燈；不玩也可直接跳下一格</td></tr>
+<tr><td>16:25</td><td>走到香堤廣場卡位</td><td>回車取推車（如已收），步行 8–10 分鐘</td></tr>
+<tr><td>16:30 / 17:00</td><td>★ 點燈＋飄雪聲光秀</td><td>16:30 亮燈拍藍調全樹；17:00 整點大秀＋飄雪</td></tr>
+<tr><td>17:15–17:50</td><td>星星之海空橋、A4 星願之境</td><td>A8/A9/A11 二樓空橋星芒銀河，推車可通行</td></tr>
+<tr><td>18:00–19:15</td><td>🍽 晚餐：點點心・微風信義 B1（首選）</td><td>步行 8 分鐘沿燈飾散步；晚餐時段兒童椅好拿。備案：永心鳳茶 3F／KIRIN PASTA</td></tr>
+<tr><td>19:30</td><td>全黑夜景樹最後一輪</td><td>飯後消食順拍；19:30／19:45 有 2 分鐘小秀</td></tr>
+<tr><td>20:00</td><td>回車繳費返程 💳</td><td>停 6 小時（9–18 時段約 4h×30＋夜間 2h×10）≈ <b>140 元</b>；出口走信義路五段</td></tr>
+</table>
 <div class="tipbox">
-💡 <b>兩版怎麼選：</b>娃睡眠規律 19:30 前要上車睡覺 → 選主行程 19:00 收工；娃能撐到 21:00、大人想吃飽再走 → 選晚餐版，停車費也只多約 40 元。晚餐版記得 18:00 後費率降 10 元/時，不用趕時間。
+🏠 <b>本版優勢：</b>娃娃午餐／作息完全在家掌握、不用搶午餐餐廳位；週日下午場親子館名額也相對好約（上「臺北市親子館」網站約 15:30 場）。代價是全天在外較久，適合午覺能在推車／安全座椅解決的家庭。
+</div>
+</div>
+
+<div class="tipbox">
+💡 <b>三版怎麼選：</b>①娃 19:30 前得上車睡 → <b>19:00 收工版</b>；②全家想在外吃午餐＋晚餐 → <b>加晚餐版</b>（停車約 210 元）；③午餐在家吃、作息不亂、只攻亮燈＋晚餐 → <b>在家午餐版</b>（停車約 140 元，最省）。18:00 後停車費率一律降 10 元/時，晚餐都不用趕。
 </div>
 
 <h2>🍽 午餐：幼兒友善餐廳（首選＋備案）</h2>
@@ -193,11 +214,13 @@
 function showPlan(p){
   document.getElementById('plan-a').style.display = p==='a' ? '' : 'none';
   document.getElementById('plan-b').style.display = p==='b' ? '' : 'none';
+  document.getElementById('plan-c').style.display = p==='c' ? '' : 'none';
   document.getElementById('tabA').classList.toggle('active', p==='a');
   document.getElementById('tabB').classList.toggle('active', p==='b');
+  document.getElementById('tabC').classList.toggle('active', p==='c');
   try{localStorage.setItem('xmas-plan',p)}catch(e){}
 }
-(function(){try{var p=localStorage.getItem('xmas-plan');if(p==='b')showPlan('b')}catch(e){}})();
+(function(){try{var p=localStorage.getItem('xmas-plan');if(p==='b'||p==='c')showPlan(p)}catch(e){}})();
 </script>
 </body>
 </html>
